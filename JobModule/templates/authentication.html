@@ -1,0 +1,143 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobWise - Login & Register</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to top, #e6f4ea, #ffffff);
+      transition: background 0.6s ease;
+    }
+    .card {
+      width: 500px;
+      height: 520px;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 1rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
+    }
+    .slide-left {
+      transform: translate(-150%, -50%);
+      opacity: 0;
+    }
+    .slide-right {
+      transform: translate(150%, -50%);
+      opacity: 0;
+    }
+    .active-card {
+      transform: translate(-50%, -50%);
+      opacity: 1;
+    }
+    .image-side {
+      width: 50%;
+      height: 100%;
+    }
+    .form-side {
+      width: 50%;
+      padding: 1.25rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card input,
+    .card button {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="min-h-screen flex items-center justify-center relative">
+
+    <!-- Login Card -->
+    <div class="card bg-white {% if active_card == 'register' %}slide-left{% else %}active-card{% endif %}" id="loginCard">
+      <div class="image-side">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="Job Search" class="w-full h-full object-cover" />
+      </div>
+      <form method="post" action="{% url 'login' %}" class="form-side space-y-2">
+        <input type="hidden" name="active_card" value="login" />
+        {% csrf_token %}
+        {% if login_error %}
+          <p class="text-red-500 text-sm">{{ login_error }}</p>
+        {% endif %}
+        <h2 class="text-xl font-bold text-green-700 mb-2">Welcome Back</h2>
+        <p class="mb-1 text-gray-600 text-sm">Log in to your JobWise account</p>
+        <input type="email" name="username" placeholder="Email" class="w-full p-2 border rounded text-sm" />
+        <input type="password" name="password" placeholder="Password" class="w-full p-2 border rounded text-sm" />
+        <a href="#" class="text-xs text-green-600 hover:underline block mb-2">Forgot Password?</a>
+        <button class="bg-green-600 text-white w-full py-2 rounded hover:bg-green-700 transition text-sm">Login</button>
+        <p class="mt-2 text-xs text-center">
+          Don't have an account? <button type="button" onclick="showRegister()" class="text-green-600 hover:underline">Create one</button>
+        </p>
+      </form>
+    </div>
+
+    <!-- Register Card -->
+    <div class="card bg-white {% if active_card == 'register' %}active-card{% else %}slide-right{% endif %}" id="registerCard">
+      <div class="image-side">
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df" alt="Register" class="w-full h-full object-cover" />
+      </div>
+      <form method="post" action="{% url 'register' %}" class="form-side space-y-2">
+        <input type="hidden" name="active_card" value="register" />
+        {% csrf_token %}
+        {% if form.errors %}
+          <div class="text-red-500 text-sm">
+            {% for field in form %}
+              {% for error in field.errors %}
+                <p>{{ error }}</p>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        {% endif %}
+        <h2 class="text-xl font-bold text-green-700 mb-2">Create Account</h2>
+        <p class="mb-1 text-gray-600 text-sm">Join JobWise to supercharge your job search</p>
+        <input type="text" name="full_name" placeholder="Full Name" class="w-full p-2 border rounded text-sm" />
+        <input type="email" name="email" placeholder="Email" class="w-full p-2 border rounded text-sm" />
+        <input type="password" name="password" id="registerPassword" placeholder="Password" class="w-full p-2 border rounded text-sm" />
+        <input type="password" name="confirm_password" id="confirmPassword" placeholder="Confirm Password" class="w-full p-2 border rounded text-sm" />
+        <button class="bg-green-600 text-white w-full py-2 rounded hover:bg-green-700 transition text-sm">Register</button>
+        <p class="mt-2 text-xs text-center">
+          Already have an account? <button type="button" onclick="showLogin()" class="text-green-600 hover:underline">Login</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function showRegister() {
+      document.getElementById('loginCard').classList.remove('active-card')
+      document.getElementById('loginCard').classList.add('slide-left')
+      document.getElementById('registerCard').classList.remove('slide-right')
+      document.getElementById('registerCard').classList.add('active-card')
+      document.body.style.background = 'linear-gradient(to top, #ffffff, #e6f4ea)'
+    }
+
+    function showLogin() {
+      document.getElementById('registerCard').classList.remove('active-card')
+      document.getElementById('registerCard').classList.add('slide-right')
+      document.getElementById('loginCard').classList.remove('slide-left')
+      document.getElementById('loginCard').classList.add('active-card')
+      document.body.style.background = 'linear-gradient(to top, #e6f4ea, #ffffff)'
+    }
+
+    // Initial state setup based on active_card passed from Django
+    const activeCard = "{{ active_card|default:'login' }}";
+    if (activeCard === "register") {
+      setTimeout(showRegister, 100); // slight delay to allow transition
+    } else {
+      setTimeout(showLogin, 100);
+    }
+  </script>
+</body>
+</html>

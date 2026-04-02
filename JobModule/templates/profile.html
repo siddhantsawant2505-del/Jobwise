@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile | JobWise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(to right, #e6f4ea, #ffffff);
+      }
+    </style>
+  </head>
+
+  <body class="flex flex-col min-h-screen text-gray-800">
+    <header class="bg-white shadow-md py-4 px-8 flex justify-between items-center sticky top-0 z-50">
+      <h1 class="text-2xl font-bold text-teal-600">JobWise</h1>
+      <div class="relative">
+        <div id="dropdownToggle" class="flex items-center cursor-pointer space-x-2">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="w-8 h-8 rounded-full" />
+          <span class="font-medium text-green-700 hover:underline">Siddhant</span>
+          <svg class="w-4 h-4 text-green-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+        <div id="dropdownMenu" class="absolute right-0 mt-2 w-40 bg-white border rounded shadow-lg hidden">
+          <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50">View Profile</a>
+          <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50">Settings</a>
+          <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Add this script at the end of body -->
+    <script>
+      const toggle = document.getElementById('dropdownToggle')
+      const menu = document.getElementById('dropdownMenu')
+      
+      toggle.addEventListener('click', () => {
+        menu.classList.toggle('hidden')
+      })
+      
+      // Optional: Hide menu if clicking outside
+      document.addEventListener('click', (e) => {
+        if (!toggle.contains(e.target) && !menu.contains(e.target)) {
+          menu.classList.add('hidden')
+        }
+      })
+    </script>
+
+    <div class="max-w-6xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="relative h-64 bg-gradient-to-r from-teal-600 to-teal-600">
+          <div class="absolute inset-0 bg-teal bg-opacity-20"></div>
+          <div class="absolute bottom-6 left-8 flex items-end space-x-6">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&amp;h=150&amp;fit=crop&amp;crop=face" alt="Profile" keywords="professional, portrait, business, man, headshot" class="w-32 h-32 rounded-full border-4 border-white shadow-lg object-cover" />
+              <div class="absolute bottom-2 right-2 w-6 h-6 bg-green-500 rounded-full border-2 border-white"></div>
+            </div>
+            <div class="text-white pb-4">
+              <h1 class="text-3xl font-bold mb-2">Alexander Johnson</h1>
+              <p class="text-blue-100 text-lg">Senior Software Engineer</p>
+              <p class="text-blue-200 text-sm flex items-center mt-1">
+                <span class="material-symbols-outlined text-sm mr-1">location_on</span> San Francisco, CA
+              </p>
+            </div>
+          </div>
+          <div class="absolute top-6 right-8 flex space-x-3">
+            <button class="bg-white bg-opacity-20 backdrop-blur-sm text-white px-4 py-2 rounded-lg hover:bg-opacity-30 transition-all duration-300 flex items-center space-x-2"><span class="material-symbols-outlined">edit</span> <span>Edit Profile</span></button> <button class="bg-primary-500 text-white px-4 py-2 rounded-lg hover:bg-primary-600 transition-all duration-300 flex items-center space-x-2"><span class="material-symbols-outlined">share</span> <span>Share</span></button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 p-8">
+          <div class="lg:col-span-2 space-y-8">
+            <div class="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300">
+              <h2 class="text-2xl font-semibold mb-4 flex items-center"><span class="material-symbols-outlined text-primary-500 mr-2">person</span> About Me</h2>
+              <p class="text-gray-700 leading-relaxed">Passionate Senior Software Engineer with 8+ years of experience in full-stack development, specializing in React, Node.js, and cloud technologies. I thrive in collaborative environments and have a proven track record of delivering scalable solutions that drive business growth. Currently seeking new opportunities to leverage my expertise in innovative projects.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300">
+              <h2 class="text-2xl font-semibold mb-6 flex items-center"><span class="material-symbols-outlined text-primary-500 mr-2">work</span> Work Experience</h2>
+              <div class="space-y-6">
+                <div class="border-l-4 border-primary-500 pl-6 hover:border-primary-600 transition-colors duration-300">
+                  <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-xl font-semibold">Senior Software Engineer</h3> <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">2021 - Present</span>
+                  </div>
+                  <p class="text-primary-600 font-medium mb-2">TechCorp Solutions</p>
+                  <p class="text-gray-700 mb-3">Lead development of microservices architecture serving 2M+ users. Mentored junior developers and implemented CI/CD pipelines reducing deployment time by 70%.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">React</span> <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Node.js</span> <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">AWS</span>
+                  </div>
+                </div>
+                <div class="border-l-4 border-gray-300 pl-6 hover:border-primary-500 transition-colors duration-300">
+                  <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-xl font-semibold">Full Stack Developer</h3> <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">2019 - 2021</span>
+                  </div>
+                  <p class="text-primary-600 font-medium mb-2">StartupXYZ</p>
+                  <p class="text-gray-700 mb-3">Built and maintained web applications using modern frameworks. Collaborated with design team to create responsive user interfaces and improved application performance by 40%.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">JavaScript</span> <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">Python</span> <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">MongoDB</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300">
+              <h2 class="text-2xl font-semibold mb-6 flex items-center"><span class="material-symbols-outlined text-primary-500 mr-2">school</span> Education &amp; Certifications</h2>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-colors duration-300">
+                  <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary-600">school</span>
+                  </div>
+                  <div class="flex-1">
+                    <h3 class="font-semibold">Master of Computer Science</h3>
+                    <p class="text-primary-600">Stanford University</p>
+                    <p class="text-gray-500 text-sm">2017 - 2019</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-colors duration-300">
+                  <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-green-600">verified</span>
+                  </div>
+                  <div class="flex-1">
+                    <h3 class="font-semibold">AWS Solutions Architect Professional</h3>
+                    <p class="text-green-600">Amazon Web Services</p>
+                    <p class="text-gray-500 text-sm">Certified 2023</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-6">
+            <div class="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300">
+              <h3 class="text-lg font-semibold mb-4 flex items-center"><span class="material-symbols-outlined text-primary-500 mr-2">contact_mail</span> Contact Information</h3>
+              <div class="space-y-3">
+                <div class="flex items-center space-x-3 text-gray-700 hover:text-primary-600 transition-colors duration-300">
+                  <span class="material-symbols-outlined text-gray-400">email</span>
+                  <span>alex.johnson@email.com</span>
+                </div>
+                <div class="flex items-center space-x-3 text-gray-700 hover:text-primary-600 transition-colors duration-300">
+                  <span class="material-symbols-outlined text-gray-400">phone</span> <span>+1 (555) 123-4567</span>
+                </div>
+                <div class="flex items-center space-x-3 text-gray-700 hover:text-primary-600 transition-colors duration-300">
+                  <i class="fab fa-brands fa-linkedin text-gray-400"></i> <span>linkedin.com/in/alexjohnson</span>
+                </div>
+                <div class="flex items-center space-x-3 text-gray-700 hover:text-primary-600 transition-colors duration-300">
+                  <i class="fab fa-brands fa-github text-gray-400"></i> <span>github.com/alexjohnson</span>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300">
+              <h3 class="text-lg font-semibold mb-4 flex items-center"><span class="material-symbols-outlined text-primary-500 mr-2">code</span> Top Skills</h3>
+              <ul class="list-disc list-inside space-y-2 text-gray-700">
+                <li>
+                  <span class="font-medium text-gray-800">JavaScript/React</span>
+                </li>
+                <li>
+                  <span class="font-medium text-gray-800">Node.js</span>
+                </li>
+                <li>
+                  <span class="font-medium text-gray-800">AWS/Cloud</span>
+                </li>
+                <li>
+                  <span class="font-medium text-gray-800">Python</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300">
+              <h3 class="text-lg font-semibold mb-4 flex items-center"><span class="material-symbols-outlined text-primary-500 mr-2">analytics</span> Profile Stats</h3>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="text-center p-3 bg-primary-50 rounded-lg hover:bg-primary-100 transition-colors duration-300">
+                  <div class="text-2xl font-bold text-primary-600">156</div>
+                  <div class="text-sm text-gray-600">Profile Views</div>
+                </div>
+                <div class="text-center p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors duration-300">
+                  <div class="text-2xl font-bold text-green-600">42</div>
+                  <div class="text-sm text-gray-600">Applications</div>
+                </div>
+                <div class="text-center p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors duration-300">
+                  <div class="text-2xl font-bold text-blue-600">18</div>
+                  <div class="text-sm text-gray-600">Interviews</div>
+                </div>
+                <div class="text-center p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors duration-300">
+                  <div class="text-2xl font-bold text-purple-600">95%</div>
+                  <div class="text-sm text-gray-600">Response Rate</div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300">
+              <h3 class="text-lg font-semibold mb-4 flex items-center"><span class="material-symbols-outlined text-primary-500 mr-2">work_outline</span> Job Preferences</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Job Type:</span> <span class="font-medium">Full-time</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Remote:</span> <span class="font-medium">Yes</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Salary Range:</span> <span class="font-medium">$120K - $150K</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-600">Availability:</span> <span class="font-medium text-green-600">Immediate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-teal-600 text-white py-4 text-center mt-auto">
+      <p>&copy; 2025 JobWise. All rights reserved.</p>
+    </footer>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+      <div class="bg-white w-full max-w-4xl h-[90vh] overflow-y-auto rounded-lg shadow-xl p-6 relative">
+        <h2 class="text-2xl font-semibold text-teal-700 mb-4">Edit Profile</h2>
+        <form id="editProfileForm" class="space-y-6">
+          <!-- Basic Info -->
+          <div>
+            <label class="block font-medium text-gray-700">Full Name</label>
+            <input type="text" class="w-full border rounded p-2" value="Alexander Johnson" />
+          </div>
+          <div>
+            <label class="block font-medium text-gray-700">Job Title</label>
+            <input type="text" class="w-full border rounded p-2" value="Senior Software Engineer" />
+          </div>
+          <div>
+            <label class="block font-medium text-gray-700">Location</label>
+            <input type="text" class="w-full border rounded p-2" value="San Francisco, CA" />
+          </div>
+
+          <!-- About Me -->
+          <div>
+            <label class="block font-medium text-gray-700">About Me</label>
+            <textarea class="w-full border rounded p-2" rows="4">Passionate Senior Software Engineer with 8+ years...</textarea>
+          </div>
+
+          <!-- Work Experience -->
+          <div>
+            <label class="block font-medium text-gray-700">Work Experience</label>
+            <textarea class="w-full border rounded p-2" rows="4">Senior Software Engineer at TechCorp Solutions (2021 - Present)...</textarea>
+          </div>
+
+          <!-- Education & Certifications -->
+          <div>
+            <label class="block font-medium text-gray-700">Education & Certifications</label>
+            <textarea class="w-full border rounded p-2" rows="4">Master of Computer Science, Stanford (2017-2019)...</textarea>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block font-medium text-gray-700">Email</label>
+              <input type="email" class="w-full border rounded p-2" value="alex.johnson@email.com" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-700">Phone</label>
+              <input type="text" class="w-full border rounded p-2" value="+1 (555) 123-4567" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-700">LinkedIn</label>
+              <input type="text" class="w-full border rounded p-2" value="linkedin.com/in/alexjohnson" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-700">GitHub</label>
+              <input type="text" class="w-full border rounded p-2" value="github.com/alexjohnson" />
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div>
+            <label class="block font-medium text-gray-700">Top Skills</label>
+            <input type="text" class="w-full border rounded p-2" value="JavaScript, React, Node.js, AWS, Python" />
+          </div>
+
+          <!-- Job Preferences -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block font-medium text-gray-700">Job Type</label>
+              <input type="text" class="w-full border rounded p-2" value="Full-time" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-700">Remote</label>
+              <input type="text" class="w-full border rounded p-2" value="Yes" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-700">Salary Range</label>
+              <input type="text" class="w-full border rounded p-2" value="$120K - $150K" />
+            </div>
+            <div>
+              <label class="block font-medium text-gray-700">Availability</label>
+              <input type="text" class="w-full border rounded p-2" value="Immediate" />
+            </div>
+          </div>
+
+          <!-- Save/Cancel -->
+          <div class="flex justify-end space-x-4 mt-6">
+            <button type="button" onclick="toggleEditModal(false)" class="px-4 py-2 border rounded text-gray-600 hover:bg-gray-100">Cancel</button>
+            <button type="submit" class="px-4 py-2 bg-teal-600 text-white rounded hover:bg-teal-700">Save Changes</button>
+          </div>
+        </form>
+        <button onclick="toggleEditModal(false)" class="absolute top-3 right-4 text-gray-500 hover:text-red-500 text-2xl font-bold">&times;</button>
+      </div>
+    </div>
+    <script>
+      function toggleEditModal(show = true) {
+        const modal = document.getElementById('editProfileModal')
+        modal.classList.toggle('hidden', !show)
+      }
+      
+      document.querySelectorAll('button').forEach((btn) => {
+        if (btn.innerText.includes('Edit Profile')) {
+          btn.addEventListener('click', () => toggleEditModal(true))
+        }
+      })
+      
+      // Optionally handle form submission here
+      document.getElementById('editProfileForm').addEventListener('submit', function (e) {
+        e.preventDefault()
+        toggleEditModal(false)
+        // Update DOM or send data to backend here
+        alert('Changes saved! (You can connect this to a backend)')
+      })
+    </script>
+  </body>
+</html>
